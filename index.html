@@ -78,6 +78,21 @@ label{display:block;font-size:15px;font-weight:700;margin:18px 0 7px}input[type=
 <script>
 {
 const $=s=>document.getElementById(s);
+// Google Sheets Connection
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzm4sS91miZQm6xo_pkmqOQ6hDcdCElJoz45EJDh9GduTp8J5yG5eWB4VVOzTqeLMSLVw/exec';
+
+function saveParticipant(name) {
+  fetch(SHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    credentials: 'omit',
+    keepalive: true,
+    body: new URLSearchParams({ name })
+  }).catch(error => {
+    console.error('Participant submission request failed:', error);
+    $('msg').textContent = 'Your card is ready, but the participant submission request failed.';
+  });
+}
 const stage=$('stage'),wrap=$('wrap');
 let step=1;
 const fit=()=>{
@@ -160,6 +175,7 @@ $('sb').addEventListener('click',()=>{
   if(!img){$('photoError').textContent='Please upload a photo.';$('f').focus();return}
   $('photoError').textContent='';
  $('out').style.display='none';$('msg').textContent='';show(2);render();
+ saveParticipant($('nm').value.trim());
 
 });
 $('ed').addEventListener('click',()=>{show(1);render()});
